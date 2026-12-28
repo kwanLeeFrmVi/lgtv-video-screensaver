@@ -47,7 +47,7 @@ MANIFEST=$(cat <<EOF
   "type": "web",
   "title": "$(field title)",
   "appDescription": "$(field appDescription)",
-  "iconUri": "https://raw.githubusercontent.com/$REPO/main/app/largeIcon.png",
+  "iconUri": "https://raw.githubusercontent.com/$REPO/main/app/largeIcon-v2.png",
   "sourceUrl": "https://github.com/$REPO",
   "rootRequired": true,
   "ipkUrl": "https://github.com/$REPO/releases/download/v$VERSION/$IPK",
@@ -62,7 +62,7 @@ cat > apps.json <<EOF
   "packages": [{
     "id": "$ID",
     "title": "$(field title)",
-    "iconUri": "https://raw.githubusercontent.com/$REPO/main/app/largeIcon.png",
+    "iconUri": "https://raw.githubusercontent.com/$REPO/main/app/largeIcon-v2.png",
     "manifestUrl": "https://github.com/$REPO/releases/latest/download/$ID.manifest.json",
     "shortDescription": "$(field appDescription)",
     "manifest": $MANIFEST
