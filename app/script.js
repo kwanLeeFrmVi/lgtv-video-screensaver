@@ -31,6 +31,8 @@ function run(verb) {
   out.textContent = "Working…";
   var command = "sh " + SCRIPT + " " + verb;
   if (verb !== "status") command += " && sh " + SCRIPT + " status";
+  if (verb === "install") command += " && luna-send -n 1 " +
+    "luna://com.webos.service.tvpower/power/turnOnScreenSaver '{}' </dev/null >/dev/null";
   exec(command, function (res) {
     running = false;
     var text = [res.stdoutString, res.stderrString].filter(Boolean).join("\n").trim();
