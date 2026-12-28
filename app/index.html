@@ -8,7 +8,7 @@
   h1 { font-size: 64px; line-height: 1.1; margin: 0 0 48px; }
   main { display: flex; }
   #actions { width: 620px; margin-right: 90px; }
-  button { display: block; width: 100%; margin-bottom: 20px; padding: 24px 32px; border: 0; border-radius: 12px;
+  button { display: block; width: 100%; margin-bottom: 16px; padding: 16px 32px; border: 0; border-radius: 12px;
     background: #232326; color: inherit; font: inherit; text-align: left; }
   button small { display: block; color: #a5a5aa; font-size: 24px; }
   button:focus { outline: none; background: #f2f2f2; color: #0b0b0c; }
@@ -16,21 +16,36 @@
   #info { flex: 1; }
   #out { min-height: 270px; margin: 0 0 48px; white-space: pre-wrap; font: inherit; }
   #info p { margin: 0; color: #a5a5aa; font-size: 26px; }
+  [hidden] { display: none !important; }
+  #list { width: 620px; height: 720px; margin-right: 90px; overflow: hidden; }
+  #list button { padding: 18px 32px; margin-bottom: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #side { flex: 1; }
+  #preview { width: 100%; height: 580px; background: #000; }
+  #side p { color: #a5a5aa; font-size: 26px; }
 </style>
 </head>
 <body>
   <h1>Video Screensaver</h1>
-  <main>
+  <main id="home">
     <div id="actions">
       <button data-verb="enable">Turn on<small>Stays on after the TV restarts</small></button>
       <button data-verb="install">Try it<small>Until the next restart</small></button>
       <button data-verb="disable">Turn off<small>Back to LG's screen saver. Do this before uninstalling</small></button>
+      <button id="btn-auto" data-verb="auto-off"><span>Auto brightness: On</span><small>Matches the room, using the light sensor</small></button>
+      <button id="btn-videos">Videos<small>Preview and choose which ones play</small></button>
       <button data-verb="status">Check status<small>What is on, and which videos were found</small></button>
     </div>
     <div id="info">
       <pre id="out"></pre>
       <p>Put .mp4, .mov or .m4v files in a folder named Screensaver at the top of a USB drive.
         Every clip needs an audio track, even a silent one. New files are picked up on their own.</p>
+    </div>
+  </main>
+  <main id="videos" hidden>
+    <div id="list"></div>
+    <div id="side">
+      <video id="preview" muted loop autoplay></video>
+      <p id="note"></p>
     </div>
   </main>
   <script src="script.js"></script>

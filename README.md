@@ -31,6 +31,9 @@ Put `.mp4`, `.mov` or `.m4v` files in a folder named `Screensaver` (or
 `LGTV_4K`) at the top of a USB drive. New files are picked up within about 15
 seconds.
 
+All videos play by default. In the app, **Videos** previews each one and lets
+you untick those you do not want; videos added later start ticked.
+
 **Every clip needs an audio track, even a silent one.** Without it the TV
 freezes on the first frames. This converts a clip to a format that works and
 adds a silent track:
@@ -52,6 +55,9 @@ Where it is supported, two picture settings change while the screen saver
 runs: Energy Saving goes to Auto, which turns the sensor on, and in a bright
 room OLED Light goes up. Your own values are saved to disk first and put back
 when the screen saver ends, or at the next start after a power cut.
+
+**Auto brightness** in the app turns this off. The screen saver then plays at a
+fixed brightness and no picture setting is touched.
 
 ## How it works
 

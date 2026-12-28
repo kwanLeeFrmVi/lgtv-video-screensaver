@@ -45,13 +45,25 @@ WebOSWindow {
         return list;
     }
 
-    function videosIn(models) {
+    // Names unticked in the app's video list.
+    function excluded() {
+        try {
+            var x = new XMLHttpRequest();
+            x.open("GET", appDir + "/excluded.json", false);
+            x.send();
+            return JSON.parse(x.responseText);
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function videosIn(models, skip) {
         var list = [];
         for (var m = 0; m < models.length; m++) {
             for (var i = 0; i < models[m].count; i++) {
                 var name = models[m].get(i, "fileName");
                 // macOS leaves "._name.mp4" metadata files on USB drives.
-                if (name.indexOf("._") === 0) continue;
+                if (name.indexOf("._") === 0 || skip.indexOf(name) >= 0) continue;
                 list.push(models[m].get(i, "fileURL"));
             }
         }
@@ -61,8 +73,8 @@ WebOSWindow {
     // Rebuilt whenever a folder's contents change, such as a USB drive coming
     // in. Videos on USB replace the built-in ones; those are only the fallback.
     function collect() {
-        var list = videosIn([usb0, usb1, usb2, usb3]);
-        if (list.length === 0) list = videosIn([embedded]);
+        var list = videosIn([usb0, usb1, usb2, usb3], excluded());
+        if (list.length === 0) list = videosIn([embedded], []);
         playlist = shuffle(list);
         currentIndex = -1;
         if (playlist.length > 0) advance();

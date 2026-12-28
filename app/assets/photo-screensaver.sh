@@ -25,6 +25,7 @@ USB_FOLDERS="LGTV_4K Screensaver screensaver"
 SAVER="^/usr/bin/qml-runner .*com.webos.app.screensaver"
 LIGHT_SAVED=$BASE/energySaving.saved
 OLED_SAVED=$BASE/backlight.saved
+NOAUTO=$BASE/auto-brightness.off
 SETTINGS=luna://com.webos.service.settings
 VIDEO_PATTERN='\.\(mp4\|mov\|m4v\)$'
 
@@ -150,7 +151,7 @@ watch_light() {
   readable=""
   python "$HERE/lux.py" --check && readable=1
   while [ "$(cat /tmp/photo-screensaver.light 2>/dev/null)" = "$$" ]; do
-    if pgrep -f "$SAVER" >/dev/null; then
+    if [ ! -f "$NOAUTO" ] && pgrep -f "$SAVER" >/dev/null; then
       [ -z "$readable" ] || [ -n "$lit" ] || { light_on && { python "$HERE/lux.py" "$OLED_SAVED" & lit=$!; }; }
     else
       [ -n "$lit" ] && { kill "$lit" 2>/dev/null; sleep 1; rm -f /tmp/photo-screensaver.dim; lit=""; }
@@ -198,15 +199,31 @@ case "$1" in
     [ -L "$HOOK" ] && [ -e "$HOOK" ] && echo "boot hook: enabled" || echo "boot hook: not enabled"
     echo "built-in videos: $(ls "$STAGE/photos" 2>/dev/null | grep -i -c "$VIDEO_PATTERN")"
     python "$HERE/lux.py" --check 2>/dev/null && echo "light sensor: supported" || echo "light sensor: not supported on this firmware (fixed brightness)"
+    [ -f "$NOAUTO" ] && echo "auto brightness: off" || echo "auto brightness: on"
     for i in 0 1 2 3; do
       [ -L "$STAGE/usb$i" ] && echo "usb$i: $(readlink "$STAGE/usb$i") ($(ls "$STAGE/usb$i/" 2>/dev/null | grep -v '^\._' | grep -i -c "$VIDEO_PATTERN") videos)"
     done
+    ;;
+  auto-on)
+    rm -f "$NOAUTO"
+    ;;
+  auto-off)
+    mkdir -p "$BASE" && touch "$NOAUTO"
+    ;;
+  videos)
+    mkdir -p "$STAGE" && link_usb
+    python "$HERE/videos.py" list "$STAGE"
+    ;;
+  select)
+    mkdir -p "$STAGE" && python "$HERE/videos.py" save "$STAGE" "$2"
     ;;
   "")
     # Boot hook: quick, and everything long-running in the background. Quietly
     # does nothing if this app's own files are not where they should be, e.g.
     # mid-uninstall.
     [ -f "$HERE/qml/main.qml" ] || exit 0
+    # Copied again each boot, so an updated app takes effect.
+    mounted || stage >/dev/null || exit 0
     mount_saver
     start_watcher
     ;;

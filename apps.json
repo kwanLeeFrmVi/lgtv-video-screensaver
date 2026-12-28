@@ -8,15 +8,15 @@
     "shortDescription": "Plays your own videos from a USB drive as the TV's screen saver, with brightness matched to the room.",
     "manifest": {
   "id": "io.github.kwanleefrmvi.videoscreensaver",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "web",
   "title": "Video Screensaver",
   "appDescription": "Plays your own videos from a USB drive as the TV's screen saver, with brightness matched to the room.",
   "iconUri": "https://raw.githubusercontent.com/kwanLeeFrmVi/lgtv-video-screensaver/main/app/largeIcon.png",
   "sourceUrl": "https://github.com/kwanLeeFrmVi/lgtv-video-screensaver",
   "rootRequired": true,
-  "ipkUrl": "https://github.com/kwanLeeFrmVi/lgtv-video-screensaver/releases/download/v1.0.0/io.github.kwanleefrmvi.videoscreensaver_1.0.0_all.ipk",
-  "ipkHash": { "sha256": "ccf511b5db3ab0198ce272158db4160c178b009dfcabd3c657bac71654b5c342" }
+  "ipkUrl": "https://github.com/kwanLeeFrmVi/lgtv-video-screensaver/releases/download/v1.1.0/io.github.kwanleefrmvi.videoscreensaver_1.1.0_all.ipk",
+  "ipkHash": { "sha256": "e4f02882bdefd4cb0854755d398b9167a90cfddb00291b63153d9a416f1409b6" }
 }
   }]
 }
