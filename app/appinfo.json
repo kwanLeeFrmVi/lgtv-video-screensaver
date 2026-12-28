@@ -1,0 +1,14 @@
+{
+    "id": "io.github.kwanleefrmvi.videoscreensaver",
+    "version": "1.0.0",
+    "vendor": "kwanleefrmvi",
+    "type": "web",
+    "main": "index.html",
+    "title": "Video Screensaver",
+    "icon": "icon.png",
+    "largeIcon": "largeIcon.png",
+    "bgColor": "#000000",
+    "iconColor": "#000000",
+    "noSplashOnLaunch": true,
+    "appDescription": "Plays your own videos from a USB drive as the TV's screen saver, with brightness matched to the room."
+}

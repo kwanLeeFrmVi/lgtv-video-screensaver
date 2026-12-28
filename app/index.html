@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Video Screensaver</title>
+<style>
+  body { margin: 0; padding: 90px 120px; background: #0b0b0c; color: #f2f2f2; font: 32px/1.45 "LG Smart UI", sans-serif; }
+  h1 { font-size: 64px; line-height: 1.1; margin: 0 0 48px; }
+  main { display: flex; }
+  #actions { width: 620px; margin-right: 90px; }
+  button { display: block; width: 100%; margin-bottom: 20px; padding: 24px 32px; border: 0; border-radius: 12px;
+    background: #232326; color: inherit; font: inherit; text-align: left; }
+  button small { display: block; color: #a5a5aa; font-size: 24px; }
+  button:focus { outline: none; background: #f2f2f2; color: #0b0b0c; }
+  button:focus small { color: #4a4a4f; }
+  #info { flex: 1; }
+  #out { min-height: 270px; margin: 0 0 48px; white-space: pre-wrap; font: inherit; }
+  #info p { margin: 0; color: #a5a5aa; font-size: 26px; }
+</style>
+</head>
+<body>
+  <h1>Video Screensaver</h1>
+  <main>
+    <div id="actions">
+      <button data-verb="enable">Turn on<small>Stays on after the TV restarts</small></button>
+      <button data-verb="install">Try it<small>Until the next restart</small></button>
+      <button data-verb="disable">Turn off<small>Back to LG's screen saver. Do this before uninstalling</small></button>
+      <button data-verb="status">Check status<small>What is on, and which videos were found</small></button>
+    </div>
+    <div id="info">
+      <pre id="out"></pre>
+      <p>Put .mp4, .mov or .m4v files in a folder named Screensaver at the top of a USB drive.
+        Every clip needs an audio track, even a silent one. New files are picked up on their own.</p>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
